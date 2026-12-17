@@ -12,28 +12,18 @@ var numByte = [256]bool{
 	'.': true, 'e': true, 'E': true, '+': true, '-': true,
 }
 
+var spaceByte = [256]bool{' ': true, '\n': true, '\t': true, '\r': true}
+
 func skip(s []byte, i int) int {
-	for i < len(s) {
-		switch s[i] {
-		case ' ', '\n', '\t', '\r':
-			i++
-		default:
-			return i
-		}
+	for i < len(s) && spaceByte[s[i]] {
+		i++
 	}
 	return i
 }
 
 func skipTo(s []byte, expect byte, i int) int {
-	for i < len(s) {
-		switch s[i] {
-		case expect:
-			return i
-		case ' ', '\n', '\t', '\r':
-			i++
-		default:
-			return i
-		}
+	for i < len(s) && s[i] != expect && spaceByte[s[i]] {
+		i++
 	}
 	return i
 }
